@@ -25,7 +25,6 @@ public class Utilisateur {
         this.roleId = roleId;
     }
 
-
     public void setId (int id) {
         this.id = id;
     }

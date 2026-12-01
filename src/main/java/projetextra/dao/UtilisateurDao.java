@@ -69,4 +69,66 @@ public class UtilisateurDao {
             }
         }
     }
+
+    public boolean emailExiste(String email) throws SQLException {
+        String sql = "SELECT * FROM utilisateur WHERE LOWER(email) = LOWER(?)";
+
+        try(Connection c = Connexion.ouvrir();
+            PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, email);
+
+            try(ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
+        }
+    }
+
+    public String getMdpByEmail(String email) throws SQLException {
+        String sql = "SELECT mdp FROM utilisateur WHERE LOWER(email) = LOWER(?)";
+
+        try(Connection c = Connexion.ouvrir();
+            PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, email);
+
+            try(ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getString("mdp");
+                }
+                return null;
+            }
+        }
+    }
+
+    public int getRoleIdByMail(String email) throws SQLException {
+        String sql = "SELECT role_id FROM utilisateur WHERE LOWER(email) = LOWER(?)";
+
+        try(Connection c = Connexion.ouvrir();
+            PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, email);
+
+            try(ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt("role_id");
+                }
+                return 0;
+            }
+        }
+    }
+
+    public int getIdByMail(String email) throws SQLException {
+        String sql = "SELECT id FROM utilisateur WHERE LOWER(email) = LOWER(?)";
+
+        try(Connection c = Connexion.ouvrir();
+            PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, email);
+
+            try(ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt("id");
+                }
+                return 0;
+            }
+        }
+    }
+
 }

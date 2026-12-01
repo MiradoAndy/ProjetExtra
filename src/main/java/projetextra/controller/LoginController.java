@@ -27,8 +27,20 @@ public class LoginController {
     private final LoginService loginService = new LoginService();
 
     @UrlAnnotation(value = "/signin/save", httpmethode = HTTPmethode.POST)
-    public String connexion() {
-        return "Reçu en POST (sign-in)";
+    public ModelAndView connexion(@Param("utilisateur.email") String email, @Param("utilisateur.mdp") String mdp, Session session) throws SQLException {
+        ModelAndView mav = new ModelAndView("patient/accueil");
+        ModelAndView mav2 = new ModelAndView("signin");
+        Utilisateur resultatConnexion = loginService.connexion(email, mdp);
+
+        if (resultatConnexion != null) {
+            session.setAttribute("role", roleDao.getById(resultatConnexion.getRoleId()));
+            session.setAttribute("utilisateur", resultatConnexion);
+            mav.set("utilisateur", resultatConnexion);
+            return mav;
+        } else {
+            mav2.set("message", "Mot de passe incorrect ou cette compte n'existe pas, veuillez réessayer!");
+            return mav2;
+        }
     }
 
     @UrlAnnotation("/signin/form")
@@ -51,7 +63,7 @@ public class LoginController {
         } else {
             mav2.set("sexes", sexeDao.getAll());
             mav2.set("roles", roleDao.getAllWithoutPublic());
-            mav2.set("message", "Erreur lors de l'inscription, veuillez réessayer!");
+            mav2.set("message", "Cette compte existe deja, veuillez réessayer!");
             return mav2;
         }
     }

@@ -16,6 +16,15 @@
     <h2>Connexion</h2>
     <p class="subtitle">Content de vous revoir.</p>
 
+    <%
+        String message = (String) request.getAttribute("message");
+        if (message != null) {
+    %>
+        <p class="alert-error"><%= message %></p>
+    <%
+        }
+    %>
+
     <form method="post" action="${pageContext.request.contextPath}/signin/save">
       <div class="field">
         <label for="email">Email</label>

@@ -8,15 +8,18 @@ import java.sql.Date;
 import java.sql.SQLException;
 
 import projetextra.dao.PatientDao;
+import projetextra.dao.RoleDao;
 import projetextra.dao.UtilisateurDao;
 import projetextra.db.Connexion;
 import projetextra.model.Patient;
+import projetextra.model.Role;
 import projetextra.model.Utilisateur;
 
 public class LoginService {
 
     private final UtilisateurDao utilisateurDao = new UtilisateurDao();
     private final PatientDao patientDao = new PatientDao();
+    private final RoleDao roleDao = new RoleDao();
 
     public String hasherMdp(String mdp) { // SHA-256 
         try {
@@ -57,5 +60,28 @@ public class LoginService {
             }
         }
 
-    }    
+    } 
+    
+    public Utilisateur connexion(String email, String mdp) {
+        if (mdp == null || mdp.isEmpty()) {
+            return null;
+        }
+        String mdpHashe = hasherMdp(mdp);
+
+        try {
+            String mdpBase = utilisateurDao.getMdpByEmail(email);
+
+            if (mdpHashe.equals(mdpBase)) {
+                int roleId = utilisateurDao.getRoleIdByMail(email);
+                int utilisateurId = utilisateurDao.getIdByMail(email);
+
+                return new Utilisateur(utilisateurId, email, roleId);
+            }
+
+            return null;
+
+        } catch (Exception e) {
+            return null;
+        }
+    }
 }
