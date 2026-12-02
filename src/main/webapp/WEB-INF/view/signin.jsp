@@ -46,6 +46,8 @@
       <button type="submit">Se connecter</button>
     </form>
 
+    <p class="alt"><a href="${pageContext.request.contextPath}/anonyme">Accéder anonymement</a></p>
+
     </div>
   </main>
 

@@ -120,6 +120,25 @@ body {
   color: var(--brown-400);
 }
 
+/* ===== Lien secondaire (accès anonyme) ===== */
+.alt {
+  margin: 20px 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.alt a {
+  color: var(--brown-400);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color .15s, border-color .15s;
+}
+
+.alt a:hover {
+  color: var(--brown-700);
+  border-bottom-color: var(--brown-700);
+}
+
 /* ===== Message d'erreur ===== */
 .alert-error {
   margin: 0 0 20px;

@@ -68,6 +68,14 @@ public class LoginController {
         }
     }
 
+    @UrlAnnotation("/anonyme")
+    public ModelAndView anonyme(Session session) throws SQLException {
+        ModelAndView mav = new ModelAndView("patient/accueil");
+        session.setAttribute("role", roleDao.getById(1));
+        mav.set("utilisateur", new Utilisateur(0, null, 1));
+        return mav;
+    }
+
     @UrlAnnotation("/signup/form")
     public ModelAndView signup() throws SQLException {
         ModelAndView mav = new ModelAndView("signup");
