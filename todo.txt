@@ -2,7 +2,7 @@ sprint 1 [WIP] :
 - [OK] conception bdd : 
     - 3 roles : public , patient , medecin
     - table patient : id , nom , prenom , date de naissance , sexe
-- [WIP] système d'authentification et role : 
+- [OK] système d'authentification : 
     - inscription
     - connexion
-- [] CRUD patient
+- [WIP] CRUD patient

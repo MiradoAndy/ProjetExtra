@@ -14,7 +14,7 @@
   <main class="form-side">
     <div class="card">
     <h2>Connexion</h2>
-    <p class="subtitle">Content de vous revoir.</p>
+    <p class="subtitle">Entrez vos identifiants pour continuer.</p>
 
     <%
         String message = (String) request.getAttribute("message");

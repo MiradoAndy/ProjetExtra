@@ -1,15 +1,20 @@
 package projetextra.controller;
+import java.io.IOException;
 import java.sql.Date;
 import java.sql.SQLException;
 
 import annotation.Annotation;
 import annotation.Param;
 import annotation.UrlAnnotation;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import model.HTTPmethode;
 import model.ModelAndView;
 import model.Session;
+import projetextra.dao.PatientDao;
 import projetextra.dao.RoleDao;
 import projetextra.dao.SexeDao;
+import projetextra.model.Patient;
 import projetextra.model.Utilisateur;
 import projetextra.service.LoginService;
 
@@ -23,6 +28,7 @@ public class LoginController {
 
     private final SexeDao sexeDao = new SexeDao();
     private final RoleDao roleDao = new RoleDao();
+    private final PatientDao patientDao = new PatientDao();
 
     private final LoginService loginService = new LoginService();
 
@@ -33,9 +39,12 @@ public class LoginController {
         Utilisateur resultatConnexion = loginService.connexion(email, mdp);
 
         if (resultatConnexion != null) {
+            Patient patient = patientDao.getByUtilisateurId(resultatConnexion.getId());
             session.setAttribute("role", roleDao.getById(resultatConnexion.getRoleId()));
             session.setAttribute("utilisateur", resultatConnexion);
+            session.setAttribute("patient", patient);
             mav.set("utilisateur", resultatConnexion);
+            mav.set("patient", patient);
             return mav;
         } else {
             mav2.set("message", "Mot de passe incorrect ou cette compte n'existe pas, veuillez réessayer!");
@@ -56,9 +65,12 @@ public class LoginController {
         Utilisateur resultatInscritpion = loginService.inscription(nom, prenom, sexeId, dateDeNaissance, email, roleId, mdp);
 
         if (resultatInscritpion != null) {
+            Patient patient = patientDao.getByUtilisateurId(resultatInscritpion.getId());
             session.setAttribute("role", roleDao.getById(roleId));
             session.setAttribute("utilisateur", resultatInscritpion);
+            session.setAttribute("patient", patient);
             mav.set("utilisateur", resultatInscritpion);
+            mav.set("patient", patient);
             return mav;
         } else {
             mav2.set("sexes", sexeDao.getAll());
@@ -74,6 +86,13 @@ public class LoginController {
         session.setAttribute("role", roleDao.getById(1));
         mav.set("utilisateur", new Utilisateur(0, null, 1));
         return mav;
+    }
+
+    // Déconnexion : efface toute la session puis redirige vers la page de connexion
+    @UrlAnnotation("/signout")
+    public void deconnexion(Session session, HttpServletRequest request, HttpServletResponse response) throws IOException {
+        session.invalidate();
+        response.sendRedirect(request.getContextPath() + "/signin/form");
     }
 
     @UrlAnnotation("/signup/form")
