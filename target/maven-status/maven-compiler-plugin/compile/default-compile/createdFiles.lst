@@ -1,11 +1,13 @@
 projetextra\model\Patient.class
-projetextra\model\Role.class
 projetextra\dao\SexeDao.class
-projetextra\model\Sexe.class
-projetextra\model\Utilisateur.class
 projetextra\db\Connexion.class
 projetextra\controller\LoginController.class
 projetextra\dao\PatientDao.class
-projetextra\dao\UtilisateurDao.class
 projetextra\dao\RoleDao.class
+projetextra\model\Role.class
+projetextra\model\Sexe.class
+projetextra\model\Utilisateur.class
+projetextra\controller\FicheController.class
+projetextra\dao\UtilisateurDao.class
 projetextra\service\LoginService.class
+projetextra\controller\AccueilController.class

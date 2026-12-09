@@ -102,6 +102,7 @@ body {
   background: transparent;
   border: none;
   border-radius: var(--radius);
+  text-decoration: none; /* certains boutons sont des liens */
   cursor: pointer;
   transition: background .2s, color .2s, transform .2s;
 }
@@ -162,6 +163,18 @@ body {
   color: var(--beige-100);
   background: var(--brown-700);
   border-radius: 999px;
+  text-decoration: none; /* c'est un lien vers la fiche */
+  transition: background .2s, transform .2s;
+}
+
+.role-badge:hover {
+  background: var(--brown-900);
+  transform: translateY(-1px);
+}
+
+.role-badge:focus-visible {
+  outline: 2px solid var(--brown-600);
+  outline-offset: 2px;
 }
 
 .role-badge strong {

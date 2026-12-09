@@ -5,4 +5,9 @@ sprint 1 [WIP] :
 - [OK] système d'authentification : 
     - inscription
     - connexion
-- [WIP] CRUD patient
+- [OK] CREATION et FICHE patient
+
+(commitena sisa)
+
+sprint 2 [] :
+- [] Créer un CDN en php ou autre que java pour récupérer tous les patients via API REST

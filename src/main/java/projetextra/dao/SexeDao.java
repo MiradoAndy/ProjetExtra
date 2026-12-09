@@ -41,4 +41,22 @@ public class SexeDao {
         }
         return sexes;
     }
+
+    public Sexe getById(int id) throws SQLException {
+        String sql = "SELECT id, libelle FROM sexe WHERE id = ?";
+
+        try (Connection c = Connexion.ouvrir();
+            PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    Sexe s = new Sexe();
+                    s.setId(rs.getInt("id"));
+                    s.setLibelle(rs.getString("libelle"));
+                    return s;
+                }
+                return null;          // aucun sexe avec cet id
+            }
+        }
+    }
 }

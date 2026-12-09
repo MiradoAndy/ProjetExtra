@@ -1,0 +1,8 @@
+<%@ page pageEncoding="UTF-8" %>
+    <!-- Rôle affiché en haut, fixe et flottant : un clic mène à la fiche -->
+    <header class="topbar">
+        <a class="role-badge" href="${pageContext.request.contextPath}/fiche">
+            <span class="avatar"><%= role.substring(0, 1).toUpperCase() %></span>
+            <span>Connecté en tant que <strong><%= role %></strong></span>
+        </a>
+    </header>
